@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio de Miguel y Ricardo (Pro)</title>
+
+  <style>
+    /* =========================
+       THEME TOKENS
+    ========================== */
+    :root{
+      --bg0:#070a12;
+      --bg1:#0b1220;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.10);
+      --border: rgba(255,255,255,.12);
+
+      --primary:#38bdf8;
+      --primary2:#7c3aed;
+
+      --shadow: 0 30px 90px rgba(0,0,0,.45);
+      --shadow2: 0 18px 50px rgba(0,0,0,.22);
+
+      --radius: 18px;
+      --radius2: 24px;
+
+      --maxw: 1120px;
+
+      --navH: 76px;
+    }
+
+    body.light{
+      --bg0:#f8fafc;
+      --bg1:#f1f5f9;
+      --text:#0f172a;
+      --muted:#475569;
+
+      --card: rgba(2,6,23,.04);
+      --card2: rgba(2,6,23,.06);
+      --border: rgba(2,6,23,.10);
+
+      --shadow: 0 30px 90px rgba(2,6,23,.12);
+      --shadow2: 0 18px 50px rgba(2,6,23,.08);
+    }
+
+    /* =========================
+       BASE
+    ========================== */
+    *{ box-sizing: border-box; }
+    html{ scroll-behavior: smooth; }
+
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans";
+      color: var(--text);
+      background:
+        radial-gradient(900px 600px at 15% -10%, rgba(56,189,248,.18), transparent 55%),
+        radial-gradient(700px 540px at 90% 5%, rgba(124,58,237,.16), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      transition: .25s ease;
+      overflow-x: hidden;
+    }
+
+    .container{
+      width: min(var(--maxw), 92vw);
+      margin: 0 auto;
+    }
+
+    .anchor{ scroll-margin-top: calc(var(--navH) + 18px); }
+
+    /* =========================
+       NAV (ACTIVE LINK)
+    ========================== */
+    nav{
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--navH);
+      z-index: 1000;
+
+      backdrop-filter: blur(14px);
+      background: rgba(7, 10, 18, .55);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.light nav{
+      background: rgba(248, 250, 252, .72);
+    }
+
+    .nav-inner{
+      height: 100%;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 4px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: .2px;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark{
+      width: 38px;
+      height: 38px;
+      display:grid;
+      place-items:center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      box-shadow: 0 18px 45px rgba(56,189,248,.25);
+      border: 1px solid rgba(255,255,255,.18);
+      font-weight: 1000;
+    }
+
+    .nav-links{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color: var(--text);
+      font-weight: 750;
+      opacity: .9;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: .2s ease;
+      transform: translateY(0);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover{
+      opacity: 1;
+      border-color: rgba(56,189,248,.35);
+      background: rgba(56,189,248,.10);
+      transform: translateY(-1px);
+    }
+
+    .nav-links a.active{
+      opacity: 1;
+      border-color: rgba(56,189,248,.55);
+      background: rgba(56,189,248,.14);
+    }
+
+    /* Toggle */
+    .toggle{
+      cursor: pointer;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(56,189,248,.35);
+      background: rgba(56,189,248,.12);
+      font-weight: 850;
+      user-select: none;
+      transition: .2s ease;
+      white-space: nowrap;
+    }
+
+    .toggle:hover{
+      transform: translateY(-2px);
+      background: rgba(56,189,248,.20);
+    }
+
+    .toggle span{ font-size: 18px; }
+
+    /* =========================
+       HERO (MODERNO)
+    ========================== */
+    header.hero{
+      padding-top: calc(var(--navH) + 28px);
+      padding-bottom: 34px;
+    }
+
+    .hero-wrap{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px){
+      .hero-wrap{ grid-template-columns: 1fr; }
+    }
+
+    .hero-card{
+      border-radius: var(--radius2);
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(135deg, rgba(56,189,248,.16), rgba(124,58,237,.12)),
+        var(--card);
+      box-shadow: var(--shadow2);
+      padding: 30px 22px;
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+    }
+
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      top: -520px;
+      left: -160px;
+      background: radial-gradient(circle at center, rgba(56,189,248,.35), transparent 55%);
+      pointer-events:none;
+    }
+
+    .hero-kicker{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56,189,248,.35);
+      background: rgba(56,189,248,.10);
+      font-weight: 900;
+      letter-spacing: .2px;
+      color: var(--text);
+    }
+
+    .hero-title{
+      margin: 14px 0 10px;
+      font-size: clamp(34px, 4vw, 58px);
+      line-height: 1.02;
+      letter-spacing: -1px;
+      font-weight: 1000;
+    }
+
+    .hero-sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.65;
+      max-width: 62ch;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      text-decoration:none;
+      font-weight: 900;
+      border: 1px solid rgba(255,255,255,.16);
+      transition: .2s ease;
+    }
+
+    .btn-primary{
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      border-color: rgba(56,189,248,.55);
+      color: white;
+      box-shadow: 0 20px 50px rgba(56,189,248,.18);
+    }
+
+    .btn-outline{
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+    }
+
+    .btn:hover{
+      transform: translateY(-3px);
+    }
+
+    .hero-side{
+      display:grid;
+      gap: 12px;
+    }
+
+    .mini-card{
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 18px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.14);
+      min-height: 140px;
+    }
+
+    .mini-card h3{
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 950;
+      letter-spacing: -.2px;
+    }
+
+    .mini-card p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* =========================
+       SECTIONS
+    ========================== */
+    section{
+      padding: 62px 0;
+    }
+
+    .section-head{
+      display:flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-end;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 800px){
+      .section-head{ flex-direction: column; align-items:flex-start; }
+    }
+
+    .section-head h2{
+      margin: 0;
+      font-size: 1.95rem;
+      letter-spacing: -.5px;
+      font-weight: 1000;
+    }
+
+    .section-head p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+
+    /* =========================
+       CARDS / GRID
+    ========================== */
+    .grid-2{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+    @media (max-width: 900px){ .grid-2{ grid-template-columns: 1fr; } }
+
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: 0 18px 45px rgba(0,0,0,.14);
+      padding: 18px;
+      transition: .22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.light .card{ box-shadow: 0 18px 45px rgba(2,6,23,.08); }
+
+    .card:hover{ transform: translateY(-4px); }
+
+    .card h3{
+      margin: 0 0 8px;
+      font-size: 1.16rem;
+      font-weight: 950;
+      letter-spacing: -.25px;
+    }
+
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .card .meta{
+      margin-top: 14px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag{
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(56,189,248,.10);
+      border: 1px solid rgba(56,189,248,.25);
+      color: var(--text);
+      font-weight: 850;
+      font-size: .92rem;
+    }
+
+    /* =========================
+       SKILLS (CONTEO)
+    ========================== */
+    .skill-card{
+      padding: 18px;
+    }
+
+    .skill-list{
+      display:grid;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .skill-row{
+      display:grid;
+      grid-template-columns: 160px 1fr 56px;
+      gap: 12px;
+      align-items:center;
+    }
+
+    @media (max-width: 620px){
+      .skill-row{ grid-template-columns: 1fr; }
+      .skill-row .pct{ justify-self:start; }
+    }
+
+    .skill-name{
+      font-weight: 950;
+      letter-spacing: -.2px;
+    }
+
+    .bar{
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(148,163,184,.22);
+      border: 1px solid rgba(148,163,184,.20);
+      overflow: hidden;
+    }
+
+    .progress{
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--primary2));
+      transition: width 1.2s ease;
+    }
+
+    .pct{
+      color: var(--muted);
+      font-weight: 900;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================
+       PROJECTS (PRO STYLE)
+    ========================== */
+    .projects{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 1000px){ .projects{ grid-template-columns: 1fr; } }
+
+    .project{
+      padding: 18px;
+      min-height: 230px;
+      display:flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-top{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-icon{
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(56,189,248,.22), rgba(124,58,237,.18));
+      border: 1px solid rgba(255,255,255,.18);
+      display:grid;
+      place-items:center;
+      font-size: 20px;
+    }
+
+    .project-link{
+      text-decoration:none;
+      font-weight: 900;
+      color: var(--text);
+      opacity: .9;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(56,189,248,.25);
+      background: rgba(56,189,248,.08);
+      transition: .2s ease;
+    }
+
+    .project-link:hover{
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    .project h3{ margin: 0; }
+
+    .project p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* =========================
+       CONTACT
+    ========================== */
+    .btn-group{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pill{
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(56,189,248,.30);
+      background: rgba(56,189,248,.10);
+      font-weight: 950;
+      transition: .2s ease;
+    }
+
+    .pill:hover{
+      transform: translateY(-2px);
+      background: rgba(56,189,248,.18);
+    }
+
+    /* =========================
+       ANIMATIONS
+    ========================== */
+    .fade{
+      opacity: 0;
+      transform: translateY(26px);
+      transition: .75s ease;
+    }
+    .show{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer{
+      padding: 34px 0 44px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-mark">{"}"</div>
+        <div>Portafolio Junior</div>
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#inicio" data-section="inicio">Inicio</a>
+        <a href="#nosotros" data-section="nosotros">Nosotros</a>
+        <a href="#skills" data-section="skills">Habilidades</a>
+        <a href="#proyectos" data-section="proyectos">Proyectos</a>
+        <a href="#contacto" data-section="contacto">Contacto</a>
+      </div>
+
+      <div class="toggle" onclick="modo()" tabindex="0" role="button" aria-label="Cambiar modo">
+        <span id="toggleIcon">🌙</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-wrap">
+        <div class="hero-card fade show">
+          <div class="hero-kicker">⚡ pro · Web · Python</div>
+          <h1 class="hero-title">Programadores  Miguel y Ricardo</h1>
+          <p class="hero-sub">
+            Portafolio moderno con diseño limpio y animaciones suaves.
+            Aprendemos, construimos y mejoramos cada día 🚀
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#proyectos">Ver proyectos →</a>
+            <a class="btn btn-outline" href="#contacto">Hablemos</a>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="mini-card fade">
+            <h3>Enfoque</h3>
+            <p>Interfaces responsivas, bases sólidas y práctica constante.</p>
+            <div class="meta" style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <span class="tag">UI/UX</span>
+              <span class="tag">Clean Code</span>
+            </div>
+          </div>
+          <div class="mini-card fade">
+            <h3>Skills</h3>
+            <p>HTML, CSS y Python con progreso visible y animado.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- NOSOTROS -->
+  <section class="anchor" id="nosotros">
+    <div class="container">
+      <div class="section-head fade">
+        <h2>Sobre Nosotros</h2>
+        <p>Dos juniors con interés real en desarrollo web y aprendizaje continuo.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card fade">
+          <h3>Ricardo Heredia</h3>
+          <p>
+            Desarrollador pro con conocimientos básicos en HTML, CSS y Python.
+          </p>
+          <div class="meta">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+
+        <div class="card fade">
+          <h3>Miguel Viana</h3>
+          <p>
+            Programadores pro interesada en diseño web y mejora constante.
+          </p>
+          <div class="meta">
+            <span class="tag">Diseño</span>
+            <span class="tag">Web</span>
+            <span class="tag">Aprendizaje</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="anchor" id="skills">
+    <div class="container">
+      <div class="section-head fade">
+        <h2>Habilidades</h2>
+        <p>Animación con conteo al entrar en pantalla (más pro que solo scroll).</p>
+      </div>
+
+      <div class="card skill-card fade">
+        <div class="skill-list">
+          <div class="skill-row">
+            <div class="skill-name">HTML</div>
+            <div class="bar"><div class="progress" data-width="70" aria-label="HTML 70%"></div></div>
+            <div class="pct" data-target="70">0%</div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-name">CSS</div>
+            <div class="bar"><div class="progress" data-width="60" aria-label="CSS 60%"></div></div>
+            <div class="pct" data-target="60">0%</div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-name">Python</div>
+            <div class="bar"><div class="progress" data-width="50" aria-label="Python 50%"></div></div>
+            <div class="pct" data-target="50">0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section class="anchor" id="proyectos">
+    <div class="container">
+      <div class="section-head fade">
+        <h2>Proyectos</h2>
+        <p>Cards .</p>
+      </div>
+
+      <div class="projects">
+        <div class="card project fade">
+          <div class="project-top">
+            <div class="project-icon">🌐</div>
+            <a class="project-link" href="#" onclick="return false;">Demo</a>
+          </div>
+          <h3>Web Básica</h3>
+          <p>Sitio simple hecho con HTML y CSS, con estructura clara y responsive.</p>
+          <div class="meta">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+
+        <div class="card project fade">
+          <div class="project-top">
+            <div class="project-icon">🐍</div>
+            <a class="project-link" href="#" onclick="return false;">Demo</a>
+          </div>
+          <h3>Script Python</h3>
+          <p>Programa básico de consola con lógica simple y enfoque en aprendizaje.</p>
+          <div class="meta">
+            <span class="tag">Python</span>
+          </div>
+        </div>
+
+        <div class="card project fade">
+          <div class="project-top">
+            <div class="project-icon">✨</div>
+            <a class="project-link" href="#" onclick="return false;">Demo</a>
+          </div>
+          <h3>Plantilla Portafolio</h3>
+          <p>Base moderna con modo claro/oscuro, animaciones y estilo pro.</p>
+          <div class="meta">
+            <span class="tag">UI</span>
+            <span class="tag">UX</span>
+            <span class="tag">Interacción</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="anchor" id="contacto">
+    <div class="container">
+      <div class="section-head fade">
+        <h2>Contacto</h2>
+        <p>Mensajes directos: correo, WhatsApp y teléfono.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card fade">
+          <h3>Ricardo Heredia</h3>
+          <p>Disponible para oportunidades y proyectos junior.</p>
+
+          <div class="btn-group">
+            <a class="pill" href="miguelfabriciovianamontes@gmail.com">📩 Correo</a>
+            <a class="pill" href="https://wa.me/59168826286" target="_blank" rel="noreferrer">💬 WhatsApp</a>
+            <a class="pill" href="tel:+59169246362">📞 Teléfono</a>
+          </div>
+        </div>
+
+        <div class="card fade">
+          <h3>Miguel Viana</h3>
+          <p>Interesada en diseño web y mejora continua.</p>
+
+          <div class="btn-group">
+            <a class="pill" href="miguelfabriciovianamontes@gmail.com">📩 Correo</a>
+            <a class="pill" href="https://wa.me/59168826286" target="_blank" rel="noreferrer">💬 WhatsApp</a>
+            <a class="pill" href="tel:+59169246362">📞 Teléfono</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Portafolio de miguel y ricardo · Hecho con HTML/CSS/JS</p>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================
+       TOGGLE THEME
+    ========================== */
+    function modo(){
+      document.body.classList.toggle("light");
+      const icon = document.getElementById("toggleIcon");
+      const isLight = document.body.classList.contains("light");
+      icon.textContent = isLight ? "☀️" : "🌙";
+    }
+
+    document.querySelector('.toggle')?.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') modo();
+    });
+
+    // init icon
+    (function initTheme(){
+      const icon = document.getElementById("toggleIcon");
+      const isLight = document.body.classList.contains("light");
+      if(icon) icon.textContent = isLight ? "☀️" : "🌙";
+    })();
+
+    /* =========================
+       FADE ON SCROLL
+    ========================== */
+    const fadeEls = document.querySelectorAll('.fade');
+    const ioFade = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          ioFade.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    fadeEls.forEach(el => ioFade.observe(el));
+
+    /* =========================
+       SKILLS: WIDTH + COUNT UP
+    ========================== */
+    const bars = document.querySelectorAll('.progress');
+    const ioBars = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const bar = entry.target;
+          const pctEl = bar.closest('.skill-row')?.querySelector('.pct');
+          const target = Number(bar.dataset.width);
+
+          // width
+          bar.style.width = target + "%";
+
+          // count
+          const duration = 850;
+          const start = performance.now();
+
+          function tick(now){
+            const t = Math.min(1, (now - start) / duration);
+            const val = Math.round(target * t);
+            if(pctEl) pctEl.textContent = val + "%";
+            if(t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+
+          ioBars.unobserve(bar);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    bars.forEach(b => ioBars.observe(b));
+
+    /* =========================
+       NAV ACTIVE SECTION
+    ========================== */
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = ['inicio','nosotros','skills','proyectos','contacto']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    const ioNav = new IntersectionObserver((entries) => {
+      // elige la sección con mayor intersección (más visible)
+      const visible = entries
+        .filter(e => e.isIntersecting)
+        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if(!visible) return;
+
+      const id = visible.target.id;
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.dataset.section === id);
+      });
+    }, { threshold: [0.2, 0.35, 0.5] });
+
+    sections.forEach(s => ioNav.observe(s));
+  </script>
+</body>
+</html>
